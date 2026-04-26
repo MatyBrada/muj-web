@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PeakSocial — sociální sítě, které vám přivádí zákazníky. Agentura na sociální sítě z Olomouce." />
+  <title>PeakSocial — Sociální sítě, které vám přivádí zákazníky</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --off-white:  #F8F7F2;
+      --sage:       #9CAE9A;
+      --sage-dark:  #7a9478;
+      --forest:     #2D3A2E;
+      --soft-gray:  #6B6B6B;
+      --beige:      #E8E3D8;
+      --border-sage: 1px solid #9CAE9A;
+      --border-gray: 1px solid #d0ccc3;
+    }
+
+    /* ─── BASE ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--off-white);
+      color: var(--forest);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 300; line-height: 1.08; }
+
+    /* ─── LAYOUT ──────────────────────────────────────────────── */
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+    @media (max-width: 600px) { .wrap { padding: 0 20px; } }
+
+    section { padding: 100px 0; }
+    @media (max-width: 768px) { section { padding: 64px 0; } }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 16px;
+    }
+    .sec-h2 {
+      font-size: clamp(30px, 3.8vw, 50px);
+      letter-spacing: -.02em;
+      color: var(--forest);
+      margin-bottom: 64px;
+    }
+    @media (max-width: 768px) { .sec-h2 { margin-bottom: 40px; } }
+
+    /* ─── BUTTONS ─────────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .btn-primary  { background: var(--sage); color: var(--forest); border: 1px solid var(--sage); }
+    .btn-primary:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
+    .btn-secondary { background: transparent; color: var(--forest); border: 1px solid var(--forest); }
+    .btn-secondary:hover { background: var(--forest); color: var(--off-white); }
+
+    /* ════════════════════════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════════════════════════ */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--off-white);
+      border-bottom: var(--border-sage);
+    }
+    .nav__inner {
+      display: flex; align-items: center;
+      justify-content: space-between; height: 68px;
+    }
+    .nav__logo {
+      font-family: 'Fraunces', serif; font-style: italic;
+      font-weight: 400; font-size: 21px; color: var(--forest);
+    }
+    .nav__links { display: flex; gap: 36px; list-style: none; }
+    .nav__links a { font-size: 14px; font-weight: 500; color: var(--forest); transition: color .2s; }
+    .nav__links a:hover { color: var(--sage-dark); }
+
+    .nav__burger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .nav__burger span { display: block; width: 22px; height: 1.5px; background: var(--forest); transition: all .3s; }
+
+    .nav__overlay {
+      display: none; position: fixed; inset: 0;
+      background: var(--off-white); z-index: 200;
+      flex-direction: column; align-items: center; justify-content: center; gap: 40px;
+    }
+    .nav__overlay.open { display: flex; }
+    .nav__overlay-close {
+      position: absolute; top: 18px; right: 26px;
+      background: none; border: none; font-size: 34px;
+      line-height: 1; cursor: pointer; color: var(--forest);
+      font-family: 'Fraunces', serif; font-weight: 300;
+    }
+    .nav__overlay a {
+      font-family: 'Fraunces', serif; font-size: 30px;
+      font-weight: 300; color: var(--forest); transition: color .2s;
+    }
+    .nav__overlay a:hover { color: var(--sage-dark); }
+
+    @media (max-width: 740px) {
+      .nav__links  { display: none; }
+      .nav__burger { display: flex; }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════════════════════════ */
+    .hero { padding: 108px 0 120px; }
+
+    .hero__grid {
+      max-width: 720px;
+    }
+
+    .hero__overline {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sage-dark); margin-bottom: 28px;
+    }
+    .hero__h1 {
+      font-size: clamp(38px, 5vw, 74px);
+      letter-spacing: -.025em; color: var(--forest); margin-bottom: 28px;
+    }
+    .hero__sub {
+      font-size: clamp(16px, 1.4vw, 19px);
+      color: var(--soft-gray); line-height: 1.72;
+      max-width: 500px; margin-bottom: 48px;
+    }
+    .hero__cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero { padding: 68px 0 80px; }
+      .hero__sub { max-width: 100%; }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       IMAGE STRIP
+    ════════════════════════════════════════════════════════════ */
+    .img-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      height: 340px;
+      overflow: hidden;
+    }
+    .img-strip img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      background: var(--beige);
+      filter: saturate(0.85);
+    }
+    @media (max-width: 720px) {
+      .img-strip { grid-template-columns: 1fr 1fr; height: 220px; }
+      .img-strip img:last-child { display: none; }
+    }
+    @media (max-width: 480px) {
+      .img-strip { grid-template-columns: 1fr; height: 220px; }
+      .img-strip img:not(:first-child) { display: none; }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CO DĚLÁME
+    ════════════════════════════════════════════════════════════ */
+    .services { border-top: var(--border-sage); }
+    .services__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+    .svc { padding: 44px 40px 44px 0; border-top: 2px solid var(--sage); }
+    .svc + .svc { padding-left: 40px; border-left: var(--border-sage); }
+
+    .svc__num {
+      font-family: 'Fraunces', serif; font-size: 12px;
+      font-weight: 400; letter-spacing: .04em;
+      color: var(--sage-dark); margin-bottom: 20px;
+    }
+    .svc__title {
+      font-family: 'Fraunces', serif; font-size: 21px;
+      font-weight: 400; color: var(--forest);
+      margin-bottom: 14px; line-height: 1.3;
+    }
+    .svc__text { font-size: 14px; color: var(--soft-gray); line-height: 1.72; }
+
+    @media (max-width: 720px) {
+      .services__grid { grid-template-columns: 1fr; }
+      .svc { padding: 36px 0 !important; border-left: none !important; }
+      .svc + .svc { border-top: var(--border-sage); }
+      .svc:first-child { border-top: 2px solid var(--sage); }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       PROCES
+    ════════════════════════════════════════════════════════════ */
+    .process { background: var(--beige); }
+    .process__steps { max-width: 720px; }
+
+    .step {
+      display: grid; grid-template-columns: 80px 1fr;
+      gap: 20px; padding: 40px 0;
+      border-bottom: 1px solid rgba(45,58,46,.12);
+    }
+    .step:first-child { border-top: 1px solid rgba(45,58,46,.12); }
+    .step__num {
+      font-family: 'Fraunces', serif; font-size: 44px;
+      font-weight: 300; color: var(--sage); line-height: 1; padding-top: 2px;
+    }
+    .step__title {
+      font-family: 'Fraunces', serif; font-size: 19px;
+      font-weight: 400; color: var(--forest);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+    .step__title em { font-style: italic; color: var(--sage-dark); font-size: 16px; }
+    .step__text { font-size: 14px; color: var(--soft-gray); line-height: 1.72; }
+
+    @media (max-width: 600px) {
+      .step { grid-template-columns: 56px 1fr; gap: 12px; padding: 30px 0; }
+      .step__num { font-size: 30px; }
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       BALÍČKY
+    ════════════════════════════════════════════════════════════ */
+    .packages__sub {
+      font-size: 16px; color: var(--soft-gray);
+      margin-top: -44px; margin-bottom: 64px;
+      line-height: 1.6; max-width: 480px;
+    }
+    @media (max-width: 768px) {
+      .packages__sub { margin-top: -20px; margin-bottom: 40px; max-width: 100%; }
+    }
+
+    .pkg-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; align-items: start; padding-top: 22px;
+    }
+    .pkg {
+      border: var(--border-gray); padding: 36px 28px 32px;
+      background: var(--off-white); position: relative;
+      transition: transform .25s ease;
+    }
+    .pkg:hover { transform: translateY(-4px); }
+    .pkg--featured { border: 2px solid var(--sage); }
+
+    .pkg__badge {
+      position: absolute; top: -1px; left: 28px;
+      transform: translateY(-100%);
+      background: var(--sage); color: var(--forest);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: .1em; text-transform: uppercase; padding: 5px 13px;
+    }
+
+    .pkg__emoji { font-size: 26px; display: block; margin-bottom: 16px; line-height: 1; }
+    .pkg__name {
+      font-family: 'Fraunces', serif; font-size: 22px;
+      font-weight: 400; color: var(--forest); margin-bottom: 18px;
+    }
+    .pkg__price { font-size: 26px; font-weight: 500; color: var(--forest); line-height: 1.2; margin-bottom: 4px; }
+    .pkg__price span { font-size: 14px; font-weight: 400; color: var(--soft-gray); }
+    .pkg__setup { font-size: 12px; color: var(--soft-gray); margin-bottom: 28px; }
+    .pkg__divider { height: 1px; background: var(--sage); opacity: .3; margin-bottom: 24px; }
+
+    .pkg__list {
+      list-style: none; margin-bottom: 32px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .pkg__list li {
+      font-size: 13px; color: var(--soft-gray);
+      padding-left: 18px; position: relative; line-height: 1.5;
+    }
+    .pkg__list li::before { content: '—'; position: absolute; left: 0; color: var(--sage); }
+    .pkg .btn { width: 100%; text-align: center; display: block; padding: 13px 20px; }
+
+    .pkg-note { margin-top: 36px; font-size: 13px; color: var(--soft-gray); text-align: center; }
+
+    @media (max-width: 860px) { .pkg-grid { grid-template-columns: 1fr; max-width: 460px; } }
+    @media (max-width: 500px)  { .pkg-grid { max-width: 100%; } }
+
+    /* ════════════════════════════════════════════════════════════
+       FAQ
+    ════════════════════════════════════════════════════════════ */
+    .faq { border-top: var(--border-sage); }
+    .faq__list { max-width: 740px; }
+
+    /* Budget — separated highlight block */
+    .faq__budget {
+      max-width: 740px;
+      margin-bottom: 48px;
+      padding: 28px 32px;
+      background: var(--beige);
+      border-left: 3px solid var(--sage);
+    }
+    .faq__budget-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sage-dark); margin-bottom: 10px;
+    }
+    .faq__budget-q {
+      font-family: 'Fraunces', serif; font-size: 18px;
+      font-weight: 400; color: var(--forest);
+      margin-bottom: 12px; line-height: 1.3;
+    }
+    .faq__budget-a {
+      font-size: 15px; color: var(--soft-gray); line-height: 1.72;
+    }
+    .faq__budget-a strong { color: var(--forest); font-weight: 500; }
+
+    .faq__item { border-bottom: 1px solid rgba(156,174,154,.45); }
+    .faq__btn {
+      display: flex; justify-content: space-between;
+      align-items: center; gap: 24px;
+      padding: 26px 0; width: 100%;
+      background: none; border: none; cursor: pointer; text-align: left;
+    }
+    .faq__q {
+      font-family: 'Fraunces', serif; font-size: 17px;
+      font-weight: 400; color: var(--forest); line-height: 1.3;
+    }
+    .faq__icon { flex-shrink: 0; width: 18px; height: 18px; position: relative; }
+    .faq__icon::before,
+    .faq__icon::after {
+      content: ''; position: absolute;
+      background: var(--sage-dark); top: 50%; left: 50%;
+      transition: transform .3s, opacity .3s;
+    }
+    .faq__icon::before { width: 14px; height: 1px; transform: translate(-50%,-50%); }
+    .faq__icon::after  { width: 1px; height: 14px; transform: translate(-50%,-50%); }
+    .faq__item.open .faq__icon::after { opacity: 0; transform: translate(-50%,-50%) rotate(90deg); }
+
+    .faq__body { max-height: 0; overflow: hidden; transition: max-height .38s ease; }
+    .faq__body-inner { padding-bottom: 28px; font-size: 15px; color: var(--soft-gray); line-height: 1.78; }
+
+    /* ════════════════════════════════════════════════════════════
+       KONTAKT CTA
+    ════════════════════════════════════════════════════════════ */
+    .contact { background: var(--beige); text-align: center; }
+    .contact__h2 {
+      font-family: 'Fraunces', serif; font-style: italic;
+      font-weight: 300; font-size: clamp(42px, 5.5vw, 76px);
+      letter-spacing: -.025em; color: var(--forest); margin-bottom: 20px;
+    }
+    .contact__sub {
+      font-size: 17px; color: var(--soft-gray);
+      max-width: 440px; margin: 0 auto 44px; line-height: 1.68;
+    }
+    .contact__email { margin-top: 22px; font-size: 14px; color: var(--soft-gray); }
+    .contact__email a {
+      color: var(--forest);
+      border-bottom: 1px solid rgba(156,174,154,.7);
+      padding-bottom: 1px; transition: color .2s;
+    }
+    .contact__email a:hover { color: var(--sage-dark); }
+
+    /* ════════════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════════ */
+    .footer { background: var(--off-white); border-top: var(--border-sage); padding: 56px 0 36px; }
+    .footer__inner {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 40px; margin-bottom: 44px;
+    }
+    .footer__logo {
+      font-family: 'Fraunces', serif; font-style: italic;
+      font-size: 19px; font-weight: 400; color: var(--sage-dark);
+    }
+    .footer__info { font-size: 13px; color: var(--soft-gray); line-height: 2.1; text-align: right; }
+    .footer__info a { color: var(--soft-gray); transition: color .2s; }
+    .footer__info a:hover { color: var(--forest); }
+    .footer__copy {
+      font-size: 11px; color: var(--soft-gray); opacity: .7;
+      border-top: 1px solid rgba(156,174,154,.25); padding-top: 22px;
+    }
+    @media (max-width: 560px) {
+      .footer__inner { flex-direction: column; }
+      .footer__info { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ NAV ═══════════════════════════════════════════════ -->
+<nav class="nav" aria-label="Hlavní navigace">
+  <div class="wrap">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo" aria-label="PeakSocial – zpět na začátek">peaksocial.</a>
+      <ul class="nav__links" role="list">
+        <li><a href="#services">Co děláme</a></li>
+        <li><a href="#process">Proces</a></li>
+        <li><a href="#packages">Balíčky</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+      <button class="nav__burger" id="js-burger" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="js-overlay">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="nav__overlay" id="js-overlay" aria-hidden="true" role="dialog" aria-label="Mobilní navigace">
+  <button class="nav__overlay-close" id="js-close" aria-label="Zavřít navigaci">×</button>
+  <a href="#services" class="js-nav-link">Co děláme</a>
+  <a href="#process"  class="js-nav-link">Proces</a>
+  <a href="#packages" class="js-nav-link">Balíčky</a>
+  <a href="#contact"  class="js-nav-link">Kontakt</a>
+</div>
+
+<main>
+
+<!-- ══════ HERO ══════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-h1">
+  <div class="wrap">
+    <div class="hero__grid">
+
+      <div class="hero__content">
+        <p class="hero__overline">Olomouc · Agentura na sociální sítě</p>
+        <h1 class="hero__h1" id="hero-h1">Sociální sítě,&nbsp;které vám přivádí zákazníky.</h1>
+        <p class="hero__sub">Spojujeme strategii a obsah s rychlostí umělé inteligence a chytrými automatizacemi. Tvoříme efektivně, šetříme váš čas a měříme, co reálně funguje.</p>
+        <div class="hero__cta">
+          <!-- ↓ CALENDLY: nahraď URL svým skutečným Calendly odkazem -->
+          <a href="https://calendly.com/peak-social/prvni-schuzka" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Rezervovat konzultaci</a>
+          <a href="mailto:peak.social@outlook.com" class="btn btn-secondary">Napsat nám</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ IMAGE STRIP ═══════════════════════════════════════ -->
+<div class="img-strip" aria-hidden="true">
+  <img
+    src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80"
+    alt=""
+    loading="lazy"
+  />
+  <img
+    src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80"
+    alt=""
+    loading="lazy"
+  />
+  <img
+    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80"
+    alt=""
+    loading="lazy"
+  />
+</div>
+
+<!-- ══════ CO DĚLÁME ═════════════════════════════════════════ -->
+<section class="services" id="services" aria-labelledby="services-h2">
+  <div class="wrap">
+    <p class="sec-label">Služby</p>
+    <h2 class="sec-h2" id="services-h2">Co pro vás děláme</h2>
+    <div class="services__grid">
+      <article class="svc">
+        <p class="svc__num">01</p>
+        <h3 class="svc__title">Strategie a obsah</h3>
+        <p class="svc__text">Audit profilu, content pilíře, plán obsahu na měsíce dopředu.</p>
+      </article>
+      <article class="svc">
+        <p class="svc__num">02</p>
+        <h3 class="svc__title">Správa profilu</h3>
+        <p class="svc__text">Posty, Reels, stories. Pravidelnost a kvalita bez vašeho úsilí.</p>
+      </article>
+      <article class="svc">
+        <p class="svc__num">03</p>
+        <h3 class="svc__title">Umělá inteligence a automatizace</h3>
+        <p class="svc__text">Rychlost a škála díky AI. Automatizujeme rutinu, kvalita zůstává.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PROCES ════════════════════════════════════════════ -->
+<section class="process" id="process" aria-labelledby="process-h2">
+  <div class="wrap">
+    <p class="sec-label">Proces</p>
+    <h2 class="sec-h2" id="process-h2">Jak probíhá spolupráce</h2>
+    <div class="process__steps">
+      <article class="step">
+        <div class="step__num" aria-hidden="true">01</div>
+        <div>
+          <h3 class="step__title">Konzultace <em>(zdarma)</em></h3>
+          <p class="step__text">30 minut callu. Probereme váš profil, cíle a zda si sedneme.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">02</div>
+        <div>
+          <h3 class="step__title">Audit a strategie</h3>
+          <p class="step__text">Zanalyzujeme váš profil, konkurenci, cílovou skupinu. Navrhneme strategii.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">03</div>
+        <div>
+          <h3 class="step__title">Onboarding</h3>
+          <p class="step__text">Sběr materiálů, definice tonality, příprava prvních templatů.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">04</div>
+        <div>
+          <h3 class="step__title">Tvorba obsahu</h3>
+          <p class="step__text">Posty, Reels, stories — vše podle plánu. Vy schvalujete, my publikujeme.</p>
+        </div>
+      </article>
+      <article class="step">
+        <div class="step__num" aria-hidden="true">05</div>
+        <div>
+          <h3 class="step__title">Měření a optimalizace</h3>
+          <p class="step__text">Měsíční report. Co fungovalo, co příště uděláme jinak.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ BALÍČKY ═══════════════════════════════════════════ -->
+<section class="packages" id="packages" aria-labelledby="packages-h2">
+  <div class="wrap">
+    <p class="sec-label">Ceník</p>
+    <h2 class="sec-h2" id="packages-h2">Balíčky a ceny</h2>
+    <p class="packages__sub">Přesná cena podle scope a oboru. Promluvíme si na konzultaci.</p>
+    <div class="pkg-grid">
+
+      <!-- START -->
+      <article class="pkg">
+        <span class="pkg__emoji" aria-hidden="true">🌱</span>
+        <h3 class="pkg__name">Start</h3>
+        <p class="pkg__price">od 8 000 Kč <span>/ měsíc</span></p>
+        <p class="pkg__setup">Setup fee 3 000 Kč</p>
+        <div class="pkg__divider" aria-hidden="true"></div>
+        <ul class="pkg__list" aria-label="Co je zahrnuto">
+          <li>4 posty / měsíc</li>
+          <li>3 Reels / měsíc</li>
+          <li>Stories 2–3× týdně</li>
+          <li>Měsíční report</li>
+        </ul>
+        <!-- ↓ CALENDLY: nahraď URL svým skutečným Calendly odkazem -->
+        <a href="https://calendly.com/peak-social/prvni-schuzka" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Domluvit konzultaci</a>
+      </article>
+
+      <!-- GROWTH -->
+      <article class="pkg pkg--featured" aria-label="Nejoblíbenější balíček Growth">
+        <div class="pkg__badge">Nejoblíbenější</div>
+        <span class="pkg__emoji" aria-hidden="true">🌿</span>
+        <h3 class="pkg__name">Growth</h3>
+        <p class="pkg__price">od 16 000 Kč <span>/ měsíc</span></p>
+        <p class="pkg__setup">Setup fee 5 000 Kč</p>
+        <div class="pkg__divider" aria-hidden="true"></div>
+        <ul class="pkg__list" aria-label="Co je zahrnuto">
+          <li>Vše ze Startu</li>
+          <li>8 postů / měsíc</li>
+          <li>6 Reels / měsíc</li>
+          <li>Denní stories</li>
+          <li>Správa komentů a DM</li>
+          <li>Měsíční strategický call</li>
+        </ul>
+        <!-- ↓ CALENDLY: nahraď URL svým skutečným Calendly odkazem -->
+        <a href="https://calendly.com/peak-social/prvni-schuzka" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Domluvit konzultaci</a>
+      </article>
+
+      <!-- SCALE -->
+      <article class="pkg">
+        <span class="pkg__emoji" aria-hidden="true">🌳</span>
+        <h3 class="pkg__name">Scale</h3>
+        <p class="pkg__price">od 30 000 Kč <span>/ měsíc</span></p>
+        <p class="pkg__setup">Setup fee 8 000 Kč</p>
+        <div class="pkg__divider" aria-hidden="true"></div>
+        <ul class="pkg__list" aria-label="Co je zahrnuto">
+          <li>Vše z Growth</li>
+          <li>12 postů / měsíc</li>
+          <li>10 Reels / měsíc</li>
+          <li>Landing page</li>
+          <li>Meta reklamy (15 % z ad spendu)</li>
+          <li>AI workflow setup</li>
+          <li>2× měsíční call</li>
+        </ul>
+        <!-- ↓ CALENDLY: nahraď URL svým skutečným Calendly odkazem -->
+        <a href="https://calendly.com/peak-social/prvni-schuzka" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Domluvit konzultaci</a>
+      </article>
+
+    </div>
+    <p class="pkg-note">Minimální spolupráce: 3 měsíce. Výpovědní lhůta 30 dní po minimu.</p>
+  </div>
+</section>
+
+<!-- ══════ FAQ ════════════════════════════════════════════════ -->
+<section class="faq" id="faq" aria-labelledby="faq-h2">
+  <div class="wrap">
+    <p class="sec-label">FAQ</p>
+    <h2 class="sec-h2" id="faq-h2">Časté otázky</h2>
+
+    <!-- Rozpočet na reklamy — vyčleněný blok -->
+    <div class="faq__budget">
+      <p class="faq__budget-label">Rozpočet na reklamy</p>
+      <p class="faq__budget-q">Kolik potřebuju na Meta reklamy?</p>
+      <p class="faq__budget-a">Pro lokální firmy obvykle <strong>3 000–15 000 Kč / měsíc</strong> ad spend stačí. Naše fee je <strong>15 % z ad spendu</strong> — žádné skryté poplatky. Konkrétní doporučení dostaneš na konzultaci podle tvého oboru a cílů.</p>
+    </div>
+
+    <div class="faq__list">
+
+      <div class="faq__item">
+        <button class="faq__btn" aria-expanded="false">
+          <span class="faq__q">Jak dlouhá je minimální spolupráce?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__body">
+          <p class="faq__body-inner">3 měsíce. Sociálky neukazují výsledky za měsíc — je potřeba čas na konzistentní data.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__btn" aria-expanded="false">
+          <span class="faq__q">Kdy uvidím výsledky?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__body">
+          <p class="faq__body-inner">Měsíc 1: nastavení a první data. Měsíc 2–3: viditelný růst engagement a dosahu. Měsíc 4+: konverze (rezervace, prodeje).</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__btn" aria-expanded="false">
+          <span class="faq__q">Co když nemám obsah na natáčení?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__body">
+          <p class="faq__body-inner">Domluvíme se. Pro některé klienty zajistíme shot list a oni si natočí sami, nebo k nim dorazíme natočit batch.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__btn" aria-expanded="false">
+          <span class="faq__q">Jak probíhá komunikace?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__body">
+          <p class="faq__body-inner">WhatsApp / Slack pro běžnou komunikaci. Notion pro plán obsahu a schvalování.</p>
+        </div>
+      </div>
+
+      <div class="faq__item">
+        <button class="faq__btn" aria-expanded="false">
+          <span class="faq__q">Mohu zrušit kdykoli?</span>
+          <span class="faq__icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq__body">
+          <p class="faq__body-inner">Po 3měsíčním minimu ano, 30denní výpovědní lhůta.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ KONTAKT CTA ════════════════════════════════════════ -->
+<section class="contact" id="contact" aria-labelledby="contact-h2">
+  <div class="wrap">
+    <h2 class="contact__h2" id="contact-h2">Pojďme se bavit.</h2>
+    <p class="contact__sub">Domluv si nezávaznou 30minutovou konzultaci. Probereme tvůj profil a zda si sedneme.</p>
+    <!-- ↓ CALENDLY: nahraď URL svým skutečným Calendly odkazem -->
+    <a href="https://calendly.com/peak-social/prvni-schuzka" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Rezervovat termín konzultace">Rezervovat termín</a>
+    <p class="contact__email">nebo napiš na <a href="mailto:peak.social@outlook.com">peak.social@outlook.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════ FOOTER ════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Zápatí">
+  <div class="wrap">
+    <div class="footer__inner">
+      <p class="footer__logo">peaksocial.</p>
+      <div class="footer__info">
+        <p>Olomouc · Česko</p>
+        <p><a href="https://instagram.com/peaksocialagentura" target="_blank" rel="noopener noreferrer" aria-label="Instagram PeakSocial">@peaksocialagentura</a></p>
+        <p><a href="mailto:peak.social@outlook.com">peak.social@outlook.com</a></p>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 PeakSocial. Všechna práva vyhrazena.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Mobile menu ── */
+  var burger   = document.getElementById('js-burger');
+  var overlay  = document.getElementById('js-overlay');
+  var closeBtn = document.getElementById('js-close');
+  var navLinks = document.querySelectorAll('.js-nav-link');
+
+  function openMenu()  {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  burger.addEventListener('click', openMenu);
+  closeBtn.addEventListener('click', closeMenu);
+  navLinks.forEach(function (l) { l.addEventListener('click', closeMenu); });
+
+  /* ── FAQ accordion ── */
+  var items = document.querySelectorAll('.faq__item');
+
+  items.forEach(function (item) {
+    var btn  = item.querySelector('.faq__btn');
+    var body = item.querySelector('.faq__body');
+
+    btn.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+
+      items.forEach(function (i) {
+        i.classList.remove('open');
+        i.querySelector('.faq__btn').setAttribute('aria-expanded', 'false');
+        i.querySelector('.faq__body').style.maxHeight = '';
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
